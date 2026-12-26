@@ -12,8 +12,9 @@ public class NextTransactionNumberQueryValidator : AbstractValidator<NextTransac
     public NextTransactionNumberQueryValidator()
     {
         this.RuleFor(x => x.JournalType)
-            .Must(t => JournalTypes.IsValidOrEmpty(t))
-            .WithMessage("Journal type must be 'General' or 'Adjusting'.");
+            // "Correcting" hanya untuk pratinjau nomor CE; bukan journalType yang disimpan.
+            .Must(t => t == "Correcting" || JournalTypes.IsValidOrEmpty(t))
+            .WithMessage("Journal type must be 'General', 'Adjusting', or 'Correcting'.");
 
         this.RuleFor(x => x.EntryDate)
             .Must(d => d!.Value >= MinEntryDate && d.Value <= MaxEntryDate)
