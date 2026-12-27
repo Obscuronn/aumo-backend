@@ -85,4 +85,4 @@ jobs:
           commit_message: "style: auto-correct formatting & linting for dotnet, rb, and cpp [skip ci]"
           commit_user_name: "github-actions[bot]"
           commit_user_email: "github-actions[bot]@users.noreply.github.com"
-          file_pattern: "*.cs *.csproj *.rb *.cpp *.cc *.cxx *.h *.hpp"
+          file_pattern: "*.cs *.csproj *.rb *.cpp *.hpp"
