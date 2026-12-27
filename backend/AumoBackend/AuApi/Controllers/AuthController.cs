@@ -1,5 +1,6 @@
 using AumoBackend.AuApi.Helpers;
-using AumoBackend.AuApi.Controllers;
+using AumoBackend.AuApi.Controllers
+;
 namespace AumoBackend.AuApi.Controllers;
 
 using AumoBackend.AuApplication.Services.Auth;

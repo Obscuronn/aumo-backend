@@ -1,5 +1,7 @@
+# frozen_string_literal: true
+
 # rubocop:disable Style/Documentation, Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength
-require "bigdecimal"
+require 'bigdecimal'
 
 class LedgerError < StandardError; end
 
@@ -16,11 +18,11 @@ class MiniLedger
   end
 
   def balance_of(account)
-    @balances.fetch(account.to_s, BigDecimal("0"))
+    @balances.fetch(account.to_s, BigDecimal('0'))
   end
 
   def transfer(from_account:, to_account:, amount:, idempotency_key:)
-    raise ArgumentError, "idempotency_key wajib diisi" if idempotency_key.to_s.strip.empty?
+    raise ArgumentError, 'idempotency_key wajib diisi' if idempotency_key.to_s.strip.empty?
 
     if @processed_keys.key?(idempotency_key)
       return { status: :duplicate_ignored, entry: @processed_keys[idempotency_key] }
@@ -28,10 +30,10 @@ class MiniLedger
 
     from = from_account.to_s
     to = to_account.to_s
-    raise LedgerError, "Akun asal dan tujuan tidak boleh sama" if from == to
+    raise LedgerError, 'Akun asal dan tujuan tidak boleh sama' if from == to
 
     money = to_money(amount)
-    raise LedgerError, "Nominal harus lebih besar dari 0" if money <= BigDecimal("0")
+    raise LedgerError, 'Nominal harus lebih besar dari 0' if money <= BigDecimal('0')
 
     # Snapshot state sebelum mutasi untuk simulasi rollback atomik
     snapshot_balances = @balances.each_with_object({}) { |(k, v), h| h[k] = v }
@@ -83,38 +85,38 @@ class MiniLedger
 end
 
 # --- Uji coba langsung ---
-ledger = MiniLedger.new(kas_utama: "1000000.00", beban_operasional: "0.00")
+ledger = MiniLedger.new(kas_utama: '1000000.00', beban_operasional: '0.00')
 
-puts "1. Transfer valid dengan presisi desimal:"
+puts '1. Transfer valid dengan presisi desimal:'
 res1 = ledger.transfer(
-  from_account: "kas_utama",
-  to_account: "beban_operasional",
-  amount: "125500.75",
-  idempotency_key: "trx-001"
+  from_account: 'kas_utama',
+  to_account: 'beban_operasional',
+  amount: '125500.75',
+  idempotency_key: 'trx-001'
 )
-puts "   Hasil: #{res1[:status]} | Nominal: #{res1[:entry][:amount].to_s("F")}"
-puts "   Saldo kas_utama: #{ledger.balance_of("kas_utama").to_s("F")}"
-puts "   Saldo beban_operasional: #{ledger.balance_of("beban_operasional").to_s("F")}"
+puts "   Hasil: #{res1[:status]} | Nominal: #{res1[:entry][:amount].to_s('F')}"
+puts "   Saldo kas_utama: #{ledger.balance_of('kas_utama').to_s('F')}"
+puts "   Saldo beban_operasional: #{ledger.balance_of('beban_operasional').to_s('F')}"
 
 puts "\n2. Percobaan transaksi ganda (idempotency_key sama):"
 res2 = ledger.transfer(
-  from_account: "kas_utama",
-  to_account: "beban_operasional",
-  amount: "125500.75",
-  idempotency_key: "trx-001"
+  from_account: 'kas_utama',
+  to_account: 'beban_operasional',
+  amount: '125500.75',
+  idempotency_key: 'trx-001'
 )
 puts "   Hasil: #{res2[:status]} | Jumlah jurnal tercatat: #{ledger.entries.size}"
 
 puts "\n3. Percobaan transfer melebihi saldo (harus rollback & saldo tetap):"
 begin
   ledger.transfer(
-    from_account: "kas_utama",
-    to_account: "beban_operasional",
-    amount: "9999999.00",
-    idempotency_key: "trx-002"
+    from_account: 'kas_utama',
+    to_account: 'beban_operasional',
+    amount: '9999999.00',
+    idempotency_key: 'trx-002'
   )
 rescue LedgerError => e
   puts "   Tertolak sesuai aturan: #{e.message}"
-  puts "   Saldo kas_utama tetap: #{ledger.balance_of("kas_utama").to_s("F")}"
+  puts "   Saldo kas_utama tetap: #{ledger.balance_of('kas_utama').to_s('F')}"
 end
 # rubocop:enable Style/Documentation, Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength
