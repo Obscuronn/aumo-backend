@@ -66,9 +66,9 @@ jobs:
       - name: Lint & Format Ruby (RuboCop)
         run: |
           if command -v rubocop >/dev/null 2>&1; then
-            rubocop -A
+            rubocop -A --format github
           else
-            gem install --no-document rubocop && rubocop -A
+            gem install --no-document rubocop && rubocop -A --format github
           fi
 
       - name: Format C++ (clang-format)
