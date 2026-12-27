@@ -46,7 +46,7 @@ public class CorrectingEntryTests(PostgresFixture fixture)
         var result = await Service(db).CreateCorrectingAsync(u.UserId, source.Id, Correction(u, SeededUser.Utc(2026, 1, 10), 200m));
 
         Assert.NotEqual(source.Id, result.Id);
-        Assert.Equal("General", result.JournalType);
+        Assert.Equal("Correcting", result.JournalType);
         Assert.Equal("CE26010001", result.TransactionNumber);
         Assert.Equal(GeneralJournalWriter.PostedStatus, result.Status);
 
@@ -70,7 +70,7 @@ public class CorrectingEntryTests(PostgresFixture fixture)
     }
 
     [Fact]
-    public async Task Correct_AdjustingSource_KeepsAdjustingType()
+    public async Task Correct_AdjustingSource_UsesCorrectingType()
     {
         await using var db = fixture.CreateDb();
         var u = await SeededUser.CreateAsync(db);
@@ -78,7 +78,7 @@ public class CorrectingEntryTests(PostgresFixture fixture)
 
         var result = await Service(db).CreateCorrectingAsync(u.UserId, source.Id, Correction(u, SeededUser.Utc(2026, 1, 25), 50m));
 
-        Assert.Equal("Adjusting", result.JournalType);
+        Assert.Equal("Correcting", result.JournalType);
         Assert.StartsWith("CE2601", result.TransactionNumber);
     }
 

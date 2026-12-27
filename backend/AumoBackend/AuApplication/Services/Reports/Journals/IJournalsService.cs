@@ -5,7 +5,7 @@ using AumoBackend.AuDomain.Models;
 
 public interface IJournalsService
 {
-    /// <summary>Jurnal tersimpan untuk periode terpilih. journalType: "General", "Adjusting", "Reversing", atau "Closing".</summary>
+    /// <summary>Jurnal tersimpan untuk periode terpilih. journalType: "General", "Adjusting", "Correcting", "Reversing", atau "Closing".</summary>
     Task<JournalReportResult> GetJournalAsync(Guid userId, string journalType);
 
     /// <summary>

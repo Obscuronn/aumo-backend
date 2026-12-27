@@ -80,8 +80,8 @@ public partial class TrialBalancesService
                      && l.EntryDate <= endUtc);
 
         var lines = includeAdjustingLines
-            ? await linesQuery.Where(l => l.JournalType == "General" || l.JournalType == "Reversing" || l.JournalType == "Adjusting").ToListAsync()
-            : await linesQuery.Where(l => l.JournalType == "General" || l.JournalType == "Reversing").ToListAsync();
+            ? await linesQuery.Where(l => l.JournalType == "General" || l.JournalType == "Reversing" || l.JournalType == "Adjusting" || l.JournalType == "Correcting").ToListAsync()
+            : await LoadUnadjustedLinesAsync(userId, linesQuery);
 
         var linesByAccount = lines
             .GroupBy(l => l.AccountId)

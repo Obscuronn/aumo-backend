@@ -12,7 +12,7 @@ public class NextTransactionNumberQueryValidator : AbstractValidator<NextTransac
     public NextTransactionNumberQueryValidator()
     {
         this.RuleFor(x => x.JournalType)
-            // "Correcting" hanya untuk pratinjau nomor CE; bukan journalType yang disimpan.
+            // "Correcting" dibuat lewat route correcting-entry, sehingga tidak termasuk jenis yang diterima form jurnal biasa.
             .Must(t => t == "Correcting" || JournalTypes.IsValidOrEmpty(t))
             .WithMessage("Journal type must be 'General', 'Adjusting', or 'Correcting'.");
 

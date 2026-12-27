@@ -13,7 +13,7 @@ public class JournalEntryService : IJournalEntryService
     private const string AdjustingType = "Adjusting";
 
     // Hanya menentukan prefix nomor transaksi koreksi (CE); JournalType tetap mengikuti jurnal sumber.
-    private const string CorrectingNumberingType = "Correcting";
+    private const string CorrectingType = "Correcting";
     private const int MaxLineDescriptionLength = 250; // selaras HasMaxLength(250) di AppDbContext
 
     private readonly AppDbContext db;
@@ -166,9 +166,9 @@ public class JournalEntryService : IJournalEntryService
             .FirstOrDefaultAsync()
             ?? throw new KeyNotFoundException($"Journal entry {sourceJournalEntryId} was not found.");
 
-        if (source.JournalType != GeneralType && source.JournalType != AdjustingType)
+        if (source.JournalType != GeneralType && source.JournalType != AdjustingType && source.JournalType != CorrectingType)
         {
-            throw new DomainRuleViolation("Only General and Adjusting journal entries can be corrected.");
+            throw new DomainRuleViolation("Only General, Adjusting, and Correcting journal entries can be corrected.");
         }
 
         if (request.EntryDate.Date < source.EntryDate.Date)
@@ -186,17 +186,16 @@ public class JournalEntryService : IJournalEntryService
                 l.Credit))
             .ToList();
 
-        // Jenis jurnal koreksi mengikuti jurnal sumber agar laporan (neraca saldo belum/sudah disesuaikan) menggolongkannya sama.
+        // Jurnal koreksi berjenis "Correcting". Neraca saldo menggolongkannya menurut jurnal sumber awal.
         // Aturan domain, akun aktif, dan kunci periode pada tanggal koreksi diperiksa oleh pintu posting; koreksi pada
         // periode tertutup ditolak, sehingga kesalahan periode lalu dikoreksi pada tanggal di periode yang terbuka.
         var posted = await this.posting.PostAsync(new PostJournalCommand(
             userId,
-            source.JournalType,
+            CorrectingType,
             request.EntryDate,
             lines,
             null,
-            source.JournalEntryId,
-            CorrectingNumberingType));
+            source.JournalEntryId));
 
         return new GeneralJournalResponseDto
         {

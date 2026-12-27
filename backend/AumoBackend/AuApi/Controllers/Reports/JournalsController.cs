@@ -28,6 +28,11 @@ public class JournalsController : ControllerBase
     public async Task<IActionResult> GetAdjustingJournal()
         => await GetJournalAsync("Adjusting", "entries");
 
+    // GET /api/v1/reports/journals/correcting
+    [HttpGet("correcting")]
+    public async Task<IActionResult> GetCorrectingJournal()
+        => await GetJournalAsync("Correcting", "entries");
+
     // GET /api/v1/reports/journals/reversing
     [HttpGet("reversing")]
     public async Task<IActionResult> GetReversingJournal()
