@@ -117,3 +117,4 @@ rescue LedgerError => e
   puts "   Tertolak sesuai aturan: #{e.message}"
   puts "   Saldo kas_utama tetap: #{ledger.balance_of("kas_utama").to_s("F")}"
 end
+# rubocop:enable Style/Documentation, Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength
