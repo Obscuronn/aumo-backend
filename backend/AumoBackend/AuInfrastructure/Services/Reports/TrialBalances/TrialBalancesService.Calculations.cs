@@ -168,9 +168,7 @@ public partial class TrialBalancesService
     }
 
     private static bool IsPermanentAccount(string? type) =>
-        !string.IsNullOrEmpty(type)
-        && Enum.TryParse<AccountClassification>(type, true, out var cls)
-        && AccountClassificationHelper.IsPermanent(cls);
+        AumoBackend.AuDomain.Domain.AccountType.IsPermanent(AumoBackend.AuDomain.Domain.AccountType.Normalize(type));
 
     private static (decimal Debit, decimal Credit) SplitDebitCredit(decimal debitTotal, decimal creditTotal) =>
         debitTotal >= creditTotal

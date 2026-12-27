@@ -52,7 +52,7 @@ public partial class TrialBalancesService : ITrialBalancesService
         => string.Equals(role, "RetainedEarnings", StringComparison.OrdinalIgnoreCase);
 
     private static bool IsTemporaryType(string? type)
-        => !string.IsNullOrEmpty(type) && Enum.TryParse<AumoBackend.AuDomain.Models.AccountClassification>(type, true, out var __cls) && AccountClassificationHelper.IsTemporary(__cls);
+        => AumoBackend.AuDomain.Domain.AccountType.IsTemporary(AumoBackend.AuDomain.Domain.AccountType.Normalize(type));
 
     private static string Truncate(string? value, int max)
     {

@@ -1,3 +1,4 @@
+# rubocop:disable Style/Documentation, Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength
 require "bigdecimal"
 
 class LedgerError < StandardError; end

@@ -61,7 +61,7 @@ jobs:
 
       # 3. FORMAT & LINT (.NET, Ruby, C++)
       - name: Format .NET (C#)
-        run: dotnet format whitespace --severity warn
+        run: dotnet format whitespace . --folder --exclude backend/AumoBackend/Migrations/
 
       - name: Lint & Format Ruby (RuboCop)
         run: |
