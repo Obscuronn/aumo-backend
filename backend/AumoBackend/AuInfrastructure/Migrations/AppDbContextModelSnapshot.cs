@@ -17,7 +17,7 @@ namespace AumoBackend.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.0-preview.1.25081.1")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "postgres_fdw");
@@ -25,7 +25,7 @@ namespace AumoBackend.Migrations
 
             modelBuilder.HasSequence<int>("GeneralJournal_JournalEntryId_seq");
 
-            modelBuilder.Entity("AumoBackend.Models.AdjustedTrialBalance", b =>
+            modelBuilder.Entity("AumoBackend.AuDomain.Models.AdjustedTrialBalance", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -73,81 +73,7 @@ namespace AumoBackend.Migrations
                     b.ToTable("TrialBalanceAdjusted", (string)null);
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.ApplicationUser", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<int>("AccessFailedCount")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("AvatarUrl")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Bio")
-                        .HasColumnType("text");
-
-                    b.Property<string>("ConcurrencyStamp")
-                        .IsConcurrencyToken()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Email")
-                        .HasMaxLength(256)
-                        .HasColumnType("character varying(256)");
-
-                    b.Property<bool>("EmailConfirmed")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("FullName")
-                        .HasColumnType("text");
-
-                    b.Property<bool>("LockoutEnabled")
-                        .HasColumnType("boolean");
-
-                    b.Property<DateTimeOffset?>("LockoutEnd")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("NormalizedEmail")
-                        .HasMaxLength(256)
-                        .HasColumnType("character varying(256)");
-
-                    b.Property<string>("NormalizedUserName")
-                        .HasMaxLength(256)
-                        .HasColumnType("character varying(256)");
-
-                    b.Property<string>("PasswordHash")
-                        .HasColumnType("text");
-
-                    b.Property<string>("PhoneNumber")
-                        .HasColumnType("text");
-
-                    b.Property<bool>("PhoneNumberConfirmed")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("SecurityStamp")
-                        .HasColumnType("text");
-
-                    b.Property<bool>("TwoFactorEnabled")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("UserName")
-                        .HasMaxLength(256)
-                        .HasColumnType("character varying(256)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("NormalizedEmail")
-                        .HasDatabaseName("EmailIndex");
-
-                    b.HasIndex("NormalizedUserName")
-                        .IsUnique()
-                        .HasDatabaseName("UserNameIndex");
-
-                    b.ToTable("AspNetUsers", (string)null);
-                });
-
-            modelBuilder.Entity("AumoBackend.Models.ChartOfAccount", b =>
+            modelBuilder.Entity("AumoBackend.AuDomain.Models.ChartOfAccount", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -187,7 +113,7 @@ namespace AumoBackend.Migrations
                     b.ToTable("ChartOfAccounts");
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.GeneralJournal", b =>
+            modelBuilder.Entity("AumoBackend.AuDomain.Models.GeneralJournal", b =>
                 {
                     b.Property<int>("LineId")
                         .ValueGeneratedOnAdd()
@@ -265,7 +191,7 @@ namespace AumoBackend.Migrations
                         });
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.GeneralLedgerPermanentAccount", b =>
+            modelBuilder.Entity("AumoBackend.AuDomain.Models.GeneralLedgerPermanentAccount", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -326,7 +252,7 @@ namespace AumoBackend.Migrations
                     b.ToTable("GeneralLedgerPermanentAccounts");
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.GeneralLedgerTemporaryAccount", b =>
+            modelBuilder.Entity("AumoBackend.AuDomain.Models.GeneralLedgerTemporaryAccount", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -387,92 +313,7 @@ namespace AumoBackend.Migrations
                     b.ToTable("GeneralLedgerTemporaryAccounts");
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.LoginActivity", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("ActivityType")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Browser")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Country")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Device")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("IpAddress")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<bool>("IsSuccess")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("OperatingSystem")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("UserAgent")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex(new[] { "UserId", "CreatedAt" }, "IX_LoginActivities_UserId_CreatedAt");
-
-                    b.ToTable("LoginActivities");
-                });
-
-            modelBuilder.Entity("AumoBackend.Models.Notification", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<bool>("IsRead")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("Message")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("TargetUrl")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex(new[] { "UserId", "IsRead", "CreatedAt" }, "IX_Notifications_UserId_IsRead_CreatedAt");
-
-                    b.ToTable("Notifications");
-                });
-
-            modelBuilder.Entity("AumoBackend.Models.Period", b =>
+            modelBuilder.Entity("AumoBackend.AuDomain.Models.Period", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -515,7 +356,7 @@ namespace AumoBackend.Migrations
                     b.ToTable("Periods");
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.PostClosingTrialBalance", b =>
+            modelBuilder.Entity("AumoBackend.AuDomain.Models.PostClosingTrialBalance", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -563,151 +404,7 @@ namespace AumoBackend.Migrations
                     b.ToTable("TrialBalancePostClosing", (string)null);
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.RecoveryCode", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("CodeHash")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<bool>("Used")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("boolean")
-                        .HasDefaultValue(false);
-
-                    b.Property<DateTime?>("UsedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id")
-                        .HasName("RecoveryCodes_pkey");
-
-                    b.HasIndex(new[] { "UserId" }, "IX_RecoveryCodes_UserId");
-
-                    b.ToTable("RecoveryCodes");
-                });
-
-            modelBuilder.Entity("AumoBackend.Models.SecuritySetting", b =>
-                {
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool>("EmailVerified")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("boolean")
-                        .HasDefaultValue(false);
-
-                    b.Property<bool>("LoginNotificationEnabled")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("boolean")
-                        .HasDefaultValue(true);
-
-                    b.Property<int>("SessionTimeoutMinutes")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasDefaultValue(30);
-
-                    b.Property<bool>("TwoFactorEnabled")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("boolean")
-                        .HasDefaultValue(false);
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("UserId")
-                        .HasName("SecuritySettings_pkey");
-
-                    b.ToTable("SecuritySettings");
-                });
-
-            modelBuilder.Entity("AumoBackend.Models.TransactionCounter", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("CounterKey")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("character varying(10)");
-
-                    b.Property<int>("LastSequence")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id")
-                        .HasName("TransactionCounters_pkey");
-
-                    b.HasIndex(new[] { "UserId", "CounterKey" }, "IX_TransactionCounters_UserId_CounterKey")
-                        .IsUnique();
-
-                    b.ToTable("TransactionCounters");
-                });
-
-            modelBuilder.Entity("AumoBackend.Models.TrustedDevice", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Browser")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("DeviceIdentifier")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
-                    b.Property<string>("DeviceName")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.Property<bool>("IsTrusted")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("boolean")
-                        .HasDefaultValue(true);
-
-                    b.Property<DateTime>("LastUsedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("OperatingSystem")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id")
-                        .HasName("TrustedDevices_pkey");
-
-                    b.HasIndex(new[] { "UserId" }, "IX_TrustedDevices_UserId");
-
-                    b.HasIndex(new[] { "DeviceIdentifier" }, "TrustedDevices_DeviceIdentifier_key")
-                        .IsUnique();
-
-                    b.ToTable("TrustedDevices");
-                });
-
-            modelBuilder.Entity("AumoBackend.Models.UnadjustedTrialBalance", b =>
+            modelBuilder.Entity("AumoBackend.AuDomain.Models.UnadjustedTrialBalance", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -755,65 +452,7 @@ namespace AumoBackend.Migrations
                     b.ToTable("TrialBalanceUnadjusted", (string)null);
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.UserSession", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Browser")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Country")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("DeviceName")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("IpAddress")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean");
-
-                    b.Property<bool>("IsCurrent")
-                        .HasColumnType("boolean");
-
-                    b.Property<DateTime>("LastActivityAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("OperatingSystem")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("RefreshTokenHash")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime?>("RevokedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("UserAgent")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex(new[] { "UserId", "IsActive" }, "IX_UserSessions_UserId_IsActive");
-
-                    b.ToTable("UserSessions");
-                });
-
-            modelBuilder.Entity("AumoBackend.Models.Worksheet", b =>
+            modelBuilder.Entity("AumoBackend.AuDomain.Models.Worksheet", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -906,6 +545,367 @@ namespace AumoBackend.Migrations
                     b.HasIndex(new[] { "UserId", "PeriodId" }, "IX_Worksheet_UserId_PeriodId");
 
                     b.ToTable("Worksheet", (string)null);
+                });
+
+            modelBuilder.Entity("AumoBackend.AuInfrastructure.Models.ApplicationUser", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("AvatarUrl")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Bio")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("FullName")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("text");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex");
+
+                    b.ToTable("AspNetUsers", (string)null);
+                });
+
+            modelBuilder.Entity("AumoBackend.AuInfrastructure.Models.LoginActivity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ActivityType")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Browser")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Country")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Device")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("IpAddress")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsSuccess")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("OperatingSystem")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("UserAgent")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex(new[] { "UserId", "CreatedAt" }, "IX_LoginActivities_UserId_CreatedAt");
+
+                    b.ToTable("LoginActivities");
+                });
+
+            modelBuilder.Entity("AumoBackend.AuInfrastructure.Models.Notification", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("TargetUrl")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex(new[] { "UserId", "IsRead", "CreatedAt" }, "IX_Notifications_UserId_IsRead_CreatedAt");
+
+                    b.ToTable("Notifications");
+                });
+
+            modelBuilder.Entity("AumoBackend.AuInfrastructure.Models.RecoveryCode", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("CodeHash")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("Used")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<DateTime?>("UsedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id")
+                        .HasName("RecoveryCodes_pkey");
+
+                    b.HasIndex(new[] { "UserId" }, "IX_RecoveryCodes_UserId");
+
+                    b.ToTable("RecoveryCodes");
+                });
+
+            modelBuilder.Entity("AumoBackend.AuInfrastructure.Models.SecuritySetting", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("EmailVerified")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<bool>("LoginNotificationEnabled")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<int>("SessionTimeoutMinutes")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(30);
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("UserId")
+                        .HasName("SecuritySettings_pkey");
+
+                    b.ToTable("SecuritySettings");
+                });
+
+            modelBuilder.Entity("AumoBackend.AuInfrastructure.Models.TransactionCounter", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CounterKey")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<int>("LastSequence")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id")
+                        .HasName("TransactionCounters_pkey");
+
+                    b.HasIndex(new[] { "UserId", "CounterKey" }, "IX_TransactionCounters_UserId_CounterKey")
+                        .IsUnique();
+
+                    b.ToTable("TransactionCounters");
+                });
+
+            modelBuilder.Entity("AumoBackend.AuInfrastructure.Models.TrustedDevice", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Browser")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("DeviceIdentifier")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("DeviceName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<bool>("IsTrusted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<DateTime>("LastUsedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("OperatingSystem")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id")
+                        .HasName("TrustedDevices_pkey");
+
+                    b.HasIndex(new[] { "UserId" }, "IX_TrustedDevices_UserId");
+
+                    b.HasIndex(new[] { "DeviceIdentifier" }, "TrustedDevices_DeviceIdentifier_key")
+                        .IsUnique();
+
+                    b.ToTable("TrustedDevices");
+                });
+
+            modelBuilder.Entity("AumoBackend.AuInfrastructure.Models.UserSession", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Browser")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Country")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("DeviceName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("IpAddress")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsCurrent")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime>("LastActivityAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("OperatingSystem")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RefreshTokenHash")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("RevokedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UserAgent")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex(new[] { "UserId", "IsActive" }, "IX_UserSessions_UserId_IsActive");
+
+                    b.ToTable("UserSessions");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.DataProtection.EntityFrameworkCore.DataProtectionKey", b =>
@@ -1057,9 +1057,9 @@ namespace AumoBackend.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.GeneralJournal", b =>
+            modelBuilder.Entity("AumoBackend.AuDomain.Models.GeneralJournal", b =>
                 {
-                    b.HasOne("AumoBackend.Models.ChartOfAccount", "Account")
+                    b.HasOne("AumoBackend.AuDomain.Models.ChartOfAccount", "Account")
                         .WithMany("GeneralJournals")
                         .HasForeignKey("AccountId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1068,23 +1068,23 @@ namespace AumoBackend.Migrations
                     b.Navigation("Account");
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.GeneralLedgerPermanentAccount", b =>
+            modelBuilder.Entity("AumoBackend.AuDomain.Models.GeneralLedgerPermanentAccount", b =>
                 {
-                    b.HasOne("AumoBackend.Models.ChartOfAccount", "Account")
+                    b.HasOne("AumoBackend.AuDomain.Models.ChartOfAccount", "Account")
                         .WithMany("GeneralLedgerPermanentAccounts")
                         .HasForeignKey("AccountId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_GLPermanent_ChartOfAccounts");
 
-                    b.HasOne("AumoBackend.Models.GeneralJournal", "JournalEntryLine")
+                    b.HasOne("AumoBackend.AuDomain.Models.GeneralJournal", "JournalEntryLine")
                         .WithMany("GeneralLedgerPermanentAccounts")
                         .HasForeignKey("JournalEntryLineId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_GLPermanent_GeneralJournal_LineId");
 
-                    b.HasOne("AumoBackend.Models.Period", "Period")
+                    b.HasOne("AumoBackend.AuDomain.Models.Period", "Period")
                         .WithMany("GeneralLedgerPermanentAccounts")
                         .HasForeignKey("PeriodId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1098,23 +1098,23 @@ namespace AumoBackend.Migrations
                     b.Navigation("Period");
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.GeneralLedgerTemporaryAccount", b =>
+            modelBuilder.Entity("AumoBackend.AuDomain.Models.GeneralLedgerTemporaryAccount", b =>
                 {
-                    b.HasOne("AumoBackend.Models.ChartOfAccount", "Account")
+                    b.HasOne("AumoBackend.AuDomain.Models.ChartOfAccount", "Account")
                         .WithMany("GeneralLedgerTemporaryAccounts")
                         .HasForeignKey("AccountId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_GLTemporary_ChartOfAccounts");
 
-                    b.HasOne("AumoBackend.Models.GeneralJournal", "JournalEntryLine")
+                    b.HasOne("AumoBackend.AuDomain.Models.GeneralJournal", "JournalEntryLine")
                         .WithMany("GeneralLedgerTemporaryAccounts")
                         .HasForeignKey("JournalEntryLineId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_GLTemporary_GeneralJournal_LineId");
 
-                    b.HasOne("AumoBackend.Models.Period", "Period")
+                    b.HasOne("AumoBackend.AuDomain.Models.Period", "Period")
                         .WithMany("GeneralLedgerTemporaryAccounts")
                         .HasForeignKey("PeriodId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1128,9 +1128,9 @@ namespace AumoBackend.Migrations
                     b.Navigation("Period");
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.LoginActivity", b =>
+            modelBuilder.Entity("AumoBackend.AuInfrastructure.Models.LoginActivity", b =>
                 {
-                    b.HasOne("AumoBackend.Models.ApplicationUser", "User")
+                    b.HasOne("AumoBackend.AuInfrastructure.Models.ApplicationUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1139,9 +1139,9 @@ namespace AumoBackend.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.Notification", b =>
+            modelBuilder.Entity("AumoBackend.AuInfrastructure.Models.Notification", b =>
                 {
-                    b.HasOne("AumoBackend.Models.ApplicationUser", "User")
+                    b.HasOne("AumoBackend.AuInfrastructure.Models.ApplicationUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1150,9 +1150,9 @@ namespace AumoBackend.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.RecoveryCode", b =>
+            modelBuilder.Entity("AumoBackend.AuInfrastructure.Models.RecoveryCode", b =>
                 {
-                    b.HasOne("AumoBackend.Models.ApplicationUser", "User")
+                    b.HasOne("AumoBackend.AuInfrastructure.Models.ApplicationUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1162,11 +1162,11 @@ namespace AumoBackend.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.SecuritySetting", b =>
+            modelBuilder.Entity("AumoBackend.AuInfrastructure.Models.SecuritySetting", b =>
                 {
-                    b.HasOne("AumoBackend.Models.ApplicationUser", "User")
+                    b.HasOne("AumoBackend.AuInfrastructure.Models.ApplicationUser", "User")
                         .WithOne()
-                        .HasForeignKey("AumoBackend.Models.SecuritySetting", "UserId")
+                        .HasForeignKey("AumoBackend.AuInfrastructure.Models.SecuritySetting", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_SecuritySettings_AspNetUsers");
@@ -1174,9 +1174,9 @@ namespace AumoBackend.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.TrustedDevice", b =>
+            modelBuilder.Entity("AumoBackend.AuInfrastructure.Models.TrustedDevice", b =>
                 {
-                    b.HasOne("AumoBackend.Models.ApplicationUser", "User")
+                    b.HasOne("AumoBackend.AuInfrastructure.Models.ApplicationUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1186,9 +1186,9 @@ namespace AumoBackend.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.UserSession", b =>
+            modelBuilder.Entity("AumoBackend.AuInfrastructure.Models.UserSession", b =>
                 {
-                    b.HasOne("AumoBackend.Models.ApplicationUser", "User")
+                    b.HasOne("AumoBackend.AuInfrastructure.Models.ApplicationUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1208,7 +1208,7 @@ namespace AumoBackend.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b =>
                 {
-                    b.HasOne("AumoBackend.Models.ApplicationUser", null)
+                    b.HasOne("AumoBackend.AuInfrastructure.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1217,7 +1217,7 @@ namespace AumoBackend.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b =>
                 {
-                    b.HasOne("AumoBackend.Models.ApplicationUser", null)
+                    b.HasOne("AumoBackend.AuInfrastructure.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1232,7 +1232,7 @@ namespace AumoBackend.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("AumoBackend.Models.ApplicationUser", null)
+                    b.HasOne("AumoBackend.AuInfrastructure.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1241,14 +1241,14 @@ namespace AumoBackend.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
                 {
-                    b.HasOne("AumoBackend.Models.ApplicationUser", null)
+                    b.HasOne("AumoBackend.AuInfrastructure.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.ChartOfAccount", b =>
+            modelBuilder.Entity("AumoBackend.AuDomain.Models.ChartOfAccount", b =>
                 {
                     b.Navigation("GeneralJournals");
 
@@ -1257,14 +1257,14 @@ namespace AumoBackend.Migrations
                     b.Navigation("GeneralLedgerTemporaryAccounts");
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.GeneralJournal", b =>
+            modelBuilder.Entity("AumoBackend.AuDomain.Models.GeneralJournal", b =>
                 {
                     b.Navigation("GeneralLedgerPermanentAccounts");
 
                     b.Navigation("GeneralLedgerTemporaryAccounts");
                 });
 
-            modelBuilder.Entity("AumoBackend.Models.Period", b =>
+            modelBuilder.Entity("AumoBackend.AuDomain.Models.Period", b =>
                 {
                     b.Navigation("GeneralLedgerPermanentAccounts");
 

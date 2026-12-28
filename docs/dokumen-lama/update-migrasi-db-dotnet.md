@@ -74,6 +74,14 @@ dotnet ef migrations add <NamaMigration> --context AppDbContext
 
 ```
 
+pakai ini karena csprojnya banyak:
+
+```
+dotnet ef migrations add CorrectingJournalType \
+  --project AuInfrastructure/AuInfrastructure.csproj \
+  --context AppDbContext
+```
+
 _Contoh:_ `dotnet ef migrations add AddTransactionCategories --context AppDbContext`
 
 2. Periksa berkas C# yang ter-generate di dalam direktori `Migrations/` untuk memastikan perubahan kolom/tabel sudah sesuai.
@@ -108,6 +116,15 @@ VALUES ('<MigrationId_Anda>', '10.0.0');
 ```bash
 dotnet ef database update --context AppDbContext
 
+```
+
+atau
+
+```bash
+dotnet ef database update \
+  --project AuInfrastructure/AuInfrastructure.csproj \
+  --startup-project AuApi/AuApi.csproj \
+  --context AppDbContext
 ```
 
 ### Opsi B: Eksekusi Otomatis saat Deployment (Production)
