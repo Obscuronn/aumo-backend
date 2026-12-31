@@ -50,7 +50,7 @@ public static class WebApplicationPipelineExtensions
             timestamp = DateTime.UtcNow
         })).RequireRateLimiting("global");
 
-        app.MapHealthChecks("/health");
+        app.MapHealthChecks("/health").DisableRateLimiting();
         app.MapControllers();
 
         return app;

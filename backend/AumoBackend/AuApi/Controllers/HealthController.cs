@@ -5,12 +5,16 @@ using System.Threading.Tasks;
 using AumoBackend.AuApplication.Services.Health;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 [ApiController]
 [Route("/health")]
 [Route("/api/v1/health")]
 [AumoBackend.AuApi.Extensions.NoApiPrefix]
 [AllowAnonymous]
+
+// Probe kesiapan tidak boleh terkena rate limiter.
+[DisableRateLimiting]
 
 public class HealthController : ControllerBase
 {
