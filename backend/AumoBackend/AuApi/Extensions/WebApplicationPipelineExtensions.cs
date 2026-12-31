@@ -48,7 +48,7 @@ public static class WebApplicationPipelineExtensions
             service = "AumoFinance API",
             status = "Online",
             timestamp = DateTime.UtcNow
-        })).RequireRateLimiting("global");
+        })).DisableRateLimiting();
 
         app.MapHealthChecks("/health").DisableRateLimiting();
         app.MapControllers();
