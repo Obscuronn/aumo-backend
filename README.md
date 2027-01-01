@@ -1,4 +1,4 @@
-# Aumo Finance
+# Aumo Backend
 
 Sistem informasi keuangan dan akuntansi terintegrasi, berorientasi presisi. Repositori ini berisi REST API dan layanan pengarsipan (tanpa aplikasi web atau mobile).
 
